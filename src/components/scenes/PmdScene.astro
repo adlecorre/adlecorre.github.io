@@ -1,0 +1,46 @@
+---
+import '../../styles/pmd-tile.css';
+
+const SLOT = ['pikachu', 'charmander', 'squirtle', 'bulbasaur', 'eevee', 'chikorita', 'cyndaquil',
+  'totodile', 'treecko', 'torchic', 'mudkip', 'piplup'];
+const STRIP = [...SLOT, 'dratini', 'pikachu'];
+---
+<span class="pmd-tile" aria-hidden="true">
+  <span class="pmd-tile__poster"></span>
+  <canvas class="pmd-tile__bg"></canvas>
+  <span class="pmd-tile__fx"></span>
+  <template class="pmd-tile__burst">
+    <span class="pmd-rays-back"></span>
+    <span class="pmd-rays"></span>
+    <span class="pmd-shockwave"></span>
+    <span class="pmd-shockwave"></span>
+    <span class="pmd-shockwave"></span>
+    <span class="pmd-flash"></span>
+  </template>
+  <span class="pmd-tile__titlebox">
+    <span class="pmd-title">
+      <span class="pmd-kicker">Pokémon Donjon Mystère</span>
+      <span class="pmd-title-text">Test de personnalité</span>
+    </span>
+  </span>
+  <span class="pmd-tile__stage">
+    <span class="pmd-tile__card pmd-box">
+      <span class="pmd-tile__window">
+        <span class="pmd-tile__strip">
+          {STRIP.map((name) => <img src={`/channels/pmd/portraits/${name}.png`} alt="" width="40" height="40" />)}
+        </span>
+      </span>
+      <span class="pmd-tile__name">Minidraco</span>
+    </span>
+    <span class="pmd-tile__pill">Rareté&nbsp;: Mythique</span>
+  </span>
+  <span class="pmd-tile__confetti">{Array.from({ length: 18 }, () => <i></i>)}</span>
+  <span class="pmd-tile__dialog pmd-box">
+    <span class="pmd-tile__text" data-text="Quel Pokémon êtes-vous&nbsp;?"></span>
+    <span class="pmd-next"></span>
+  </span>
+</span>
+
+<script>
+  import '../../scripts/fx/pmd-tile.ts';
+</script>

@@ -1,0 +1,44 @@
+---
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<dialog class="legal" id={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>{title}</h2>
+  <slot />
+  <form method="dialog">
+    <button class="legal-close" data-nav="dialog" data-close data-sound="click">Fermer</button>
+  </form>
+</dialog>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const opener = (event.target as Element).closest<HTMLElement>('[data-dialog]');
+    const dialog = opener && document.getElementById(opener.dataset.dialog ?? '');
+    if (dialog instanceof HTMLDialogElement) dialog.showModal();
+  });
+</script>
+
+<style>
+  .legal {
+    width: min(36rem, 92vw); max-height: 85vh; overflow: auto;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 3px solid var(--tile-edge);
+    border-radius: var(--radius);
+    background: var(--surface); color: var(--ink);
+    box-shadow: 0 1rem 3rem rgb(0 0 0 / .25);
+  }
+  .legal::backdrop { background: rgb(40 50 60 / .45); }
+  .legal h2 { font-size: 1.5rem; margin: 0 0 1rem; }
+  .legal :global(h3) { font-size: 1.05rem; margin: 1.1rem 0 .35rem; }
+  .legal :global(p) { margin: 0; line-height: 1.5; font-size: .95rem; }
+  .legal :global(p + p) { margin-top: .6rem; }
+  .legal :global(.nowrap) { white-space: nowrap; }
+  .legal :global(a:focus-visible), .legal-close:focus-visible {
+    outline: 3px solid var(--select); outline-offset: 2px;
+  }
+  .legal form { margin-top: 1.5rem; text-align: right; }
+  .legal-close {
+    font: inherit; font-weight: 700; padding: .6rem 1.2rem; cursor: pointer;
+    border: 2px solid var(--select); border-radius: 2rem; background: var(--surface); color: var(--ink);
+  }
+</style>

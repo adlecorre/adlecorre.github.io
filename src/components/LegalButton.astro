@@ -1,0 +1,26 @@
+---
+import LegalDialog from './LegalDialog.astro';
+---
+<button type="button" class="footer-button legal-button" data-nav="legal" data-dialog="legal-site" data-sound="click" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+    <path d="M14 3v5h5M9 13h6M9 17h6" />
+  </svg>
+  <span class="footer-button-text">Mentions légales</span>
+</button>
+
+<LegalDialog id="legal-site" title="Mentions légales">
+  <p>
+    Portfolio personnel et non commercial, dont l'interface s'inspire du menu de la console Wii.
+    Wii est une marque de Nintendo.
+    Ce site n'est ni affilié à Nintendo ni approuvé par Nintendo.
+  </p>
+  <p>
+    Les mentions propres à chaque chaîne (ayants droit, crédits) s'affichent avec son bouton
+    « i », visible au survol ou à la sélection de la chaîne.
+  </p>
+  <p>
+    Bruitages : sons du menu de la console Wii, ©&nbsp;Nintendo, mis à disposition par <a href="https://sounds.spriters-resource.com/wii/wiimenu/asset/415191/">The Sounds Resource</a>.
+    Utilisés à titre temporaire, sans but commercial.
+  </p>
+</LegalDialog>

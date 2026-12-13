@@ -1,0 +1,91 @@
+---
+const horizontal = (y: number) => `10,${y} 16,${y - 6} 44,${y - 6} 50,${y} 44,${y + 6} 16,${y + 6}`;
+const vertical = (x: number, y0: number, y1: number) =>
+  `${x},${y0 + 4} ${x + 6},${y0 + 10} ${x + 6},${y1 - 10} ${x},${y1 - 4} ${x - 6},${y1 - 10} ${x - 6},${y0 + 10}`;
+const segments: [string, string][] = [
+  ['a', horizontal(6)], ['g', horizontal(50)], ['d', horizontal(94)],
+  ['f', vertical(6, 6, 50)], ['b', vertical(54, 6, 50)],
+  ['e', vertical(6, 50, 94)], ['c', vertical(54, 50, 94)],
+];
+---
+<div class="footer-time">
+  <time class="clock" data-home-clock>
+    {[0, 1, 2, 3, 4].map((slot) => slot === 2
+      ? (
+        <svg class="colon" viewBox="0 0 24 104" aria-hidden="true" data-clock-colon>
+          <rect x="6" y="26" width="12" height="12" rx="2" /><rect x="6" y="64" width="12" height="12" rx="2" />
+        </svg>
+      )
+      : (
+        <svg class="digit" viewBox="-4 -2 68 104" aria-hidden="true" data-digit>
+          {segments.map(([name, points]) => <polygon data-seg={name} points={points} />)}
+        </svg>
+      ))}
+  </time>
+  <time class="date" data-home-date></time>
+</div>
+
+<script>
+  const LIT: Record<string, string> = {
+    '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc',
+    '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg', ' ': '',
+  };
+  const two = (n: number) => String(n).padStart(2, '0');
+  const dateFormat = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const clock = document.querySelector<HTMLTimeElement>('[data-home-clock]');
+  const date = document.querySelector<HTMLTimeElement>('[data-home-date]');
+  const colon = clock?.querySelector('[data-clock-colon]');
+  const digits = clock ? [...clock.querySelectorAll('[data-digit]')] : [];
+  let shown = '';
+  const update = () => {
+    if (!clock || !date) return;
+    const now = new Date();
+    colon?.classList.toggle('is-lit', now.getSeconds() % 2 === 0);
+    const hh = String(now.getHours());
+    const mm = two(now.getMinutes());
+    if (hh + mm === shown) return;
+    shown = hh + mm;
+    const chars = [...(hh.padStart(2, ' ') + mm)];
+    digits.forEach((digit, i) => {
+      const lit = LIT[chars[i] ?? ' '] ?? '';
+      digit.querySelectorAll<SVGElement>('[data-seg]').forEach((seg) => {
+        seg.classList.toggle('on', lit.includes(seg.dataset.seg ?? '-'));
+      });
+    });
+    clock.dateTime = `${two(now.getHours())}:${mm}`;
+    clock.setAttribute('aria-label', `${hh}:${mm}`);
+    date.dateTime = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+    date.textContent = dateFormat.format(now);
+  };
+  update();
+  setInterval(update, 1000);
+</script>
+
+<style>
+  .footer-time {
+    position: relative; z-index: 1; align-self: stretch;
+    display: grid; grid-template-rows: var(--dip) 1fr; justify-items: center;
+  }
+  .clock {
+    position: absolute; inset-inline: 0; bottom: calc(100% - var(--dip) + .4rem);
+    width: max-content; margin-inline: auto;
+    display: flex; align-items: center; gap: .12em;
+    height: var(--clock-size); font-size: var(--clock-size);
+    transform: skewX(-8deg);
+  }
+  .digit { height: 100%; width: auto; overflow: visible; }
+  .colon { height: 100%; width: auto; opacity: .25; transition: opacity .12s linear; }
+  .colon:global(.is-lit) { opacity: 1; }
+  .digit polygon, .colon rect {
+    fill: #8e8f93; stroke: #fff; stroke-width: 3; paint-order: stroke;
+  }
+  .digit polygon { opacity: 0; }
+  .digit polygon:global(.on) { opacity: 1; }
+  .date {
+    grid-row: 2; margin-top: .35em; font-size: var(--date-size); font-weight: 800;
+    color: #55565a; text-transform: capitalize;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .colon { opacity: 1; transition: none; }
+  }
+</style>

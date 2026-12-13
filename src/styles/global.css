@@ -1,0 +1,60 @@
+:root {
+  --ground: #ededed;
+  --surface: #fff;
+  --ink: #686868;
+  --wii-blue: #49c3e8;
+  --select: #1593c9;
+  --glow: rgb(73 195 232 / .65);
+  --tile-edge: #c4c5c8;
+  --radius: clamp(.9rem, 1.5vw, 1.6rem);
+  --font-ui: 'Nunito Variable', system-ui, sans-serif;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--ground);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  width: 100%; height: 100vh; height: 100dvh; margin: 0;
+  overflow: hidden; display: grid; grid-template-rows: 80% 20%;
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / .035) 0 1px, transparent 1px 3px),
+    linear-gradient(#f7f7f7, #e8e8e8);
+}
+main {
+  min-width: 0; min-height: 0; overflow: hidden;
+  display: flex; flex-direction: column; gap: .25rem;
+  align-items: center; justify-content: center;
+  padding: 0 clamp(1rem, 5vw, 4rem);
+}
+h1, h2, p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--select); outline-offset: 5px; }
+html.has-cursor .tile:focus-visible { outline-color: transparent; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+@media (forced-colors: active) {
+  html.has-cursor .tile:focus-visible { outline-color: Highlight; }
+}
+@media (max-width: 46rem) {
+  body {
+    height: auto; min-height: 100vh; min-height: 100dvh;
+    overflow-x: hidden; overflow-y: auto;
+    grid-template-rows: auto auto;
+  }
+  main {
+    overflow: visible; align-items: stretch; justify-content: flex-start;
+    padding: .75rem clamp(.75rem, 4vw, 1.5rem) 1rem;
+  }
+}
+@media (max-height: 34rem) and (min-width: 46.01rem) {
+  body {
+    height: auto; min-height: 100vh; min-height: 100dvh;
+    overflow-x: hidden; overflow-y: auto;
+    grid-template-rows: minmax(25rem, 80vh) minmax(8rem, 20vh);
+  }
+  main { overflow: visible; }
+}

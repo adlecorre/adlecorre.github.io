@@ -1,0 +1,38 @@
+---
+interface Props { title: string; count: number; unit: string }
+const { title, count, unit } = Astro.props;
+---
+<span class="theatre" aria-hidden="true" data-count={count} data-unit={unit}>
+  <span class="theatre__emblem"></span>
+  <span class="theatre__word">
+    <span class="theatre__name">{title}</span>
+    <span class="theatre__count"></span>
+  </span>
+  <canvas></canvas>
+</span>
+
+<script>
+  import '../../scripts/fx/theatre-tile.ts';
+</script>
+
+<style>
+  .theatre { position: absolute; inset: 0; container-type: size; }
+  .theatre__emblem {
+    position: absolute; left: 50%; top: 58%; width: 76cqh; aspect-ratio: 1;
+    translate: -50% -50%; background: #f3d9a4; opacity: 0;
+    mask: url('/channels/hershel-emblem.webp') center / contain no-repeat;
+  }
+  .theatre__word {
+    position: absolute; inset: 17cqh 0 0; display: grid; place-content: center; text-align: center;
+    font-family: 'Limelight', serif; color: #fff4d6; opacity: 0;
+  }
+  .theatre__name {
+    font-size: 16.5cqw; letter-spacing: .06em; text-transform: uppercase; line-height: 1;
+    text-shadow: 0 .025em 0 #2a1308, 0 .05em .12em rgb(0 0 0 / .55);
+  }
+  .theatre__count {
+    margin-top: .55em; font-size: 5.2cqw; letter-spacing: .3em; text-transform: uppercase;
+    text-shadow: 0 2px 4px rgb(0 0 0 / .75);
+  }
+  .theatre canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+</style>

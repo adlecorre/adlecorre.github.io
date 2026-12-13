@@ -1,0 +1,33 @@
+<button type="button" class="footer-button sound-toggle" data-nav="sound" aria-label="Son" aria-pressed="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+    <path class="sound-waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+    <path class="sound-muted" d="m16 9 6 6m0-6-6 6" />
+  </svg>
+  <span class="footer-button-text">Son <span class="sound-state-on">activé</span><span class="sound-state-off">coupé</span></span>
+</button>
+
+<script>
+  import { play, setSound, soundOn, syncSound } from '../scripts/fx/sound.ts';
+  const sync = () => {
+    syncSound();
+    document.querySelectorAll('.sound-toggle').forEach((button) => {
+      button.setAttribute('aria-pressed', String(soundOn()));
+    });
+  };
+  sync();
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('.sound-toggle')) return;
+    setSound(!soundOn());
+    sync();
+    if (soundOn()) void play('click');
+  });
+</script>
+
+<style>
+  .sound-muted, .sound-state-off { display: none; }
+  :global(html[data-sound='off']) .sound-waves,
+  :global(html[data-sound='off']) .sound-state-on { display: none; }
+  :global(html[data-sound='off']) .sound-muted,
+  :global(html[data-sound='off']) .sound-state-off { display: inline; }
+</style>

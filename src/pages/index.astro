@@ -1,16 +1,100 @@
 ---
----
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChannelTile from '../components/ChannelTile.astro';
+import LegalNotice from '../components/LegalNotice.astro';
+import ChannelScreen from '../components/ChannelScreen.astro';
+import { channels } from '../data/channels';
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const COLUMNS = 4;
+const used = channels.reduce((n, c) => n + (c.wide ? 2 : 1), 0);
+const empties = Math.max(0, COLUMNS * 3 - used);
+const icons = channels.filter((c) => !c.wide).length;
+const mobileEmpties = ((COLUMNS - (icons % COLUMNS)) % COLUMNS) + COLUMNS;
+---
+<BaseLayout title="adlecorre · Portfolio" description="Portfolio : projets, profil et inspirations">
+  <h1 class="sr-only" tabindex="-1">Choisir une chaîne</h1>
+  <ul class="menu-grid">
+    {channels.map((channel) => <ChannelTile channel={channel} />)}
+    {Array.from({ length: empties }, (_, i) => (
+      <li class:list={['cell', 'empty-cell', { 'desktop-only': i >= mobileEmpties }]} aria-hidden="true">
+        <span class="empty-tile"><span class="tv-static"></span></span>
+      </li>
+    ))}
+  </ul>
+  <LegalNotice />
+  <ChannelScreen slot="overlay" />
+</BaseLayout>
+
+<script>
+  import '../scripts/fx/static-noise.ts';
+</script>
+
+<style>
+  .menu-grid {
+    flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr)); gap: clamp(.6rem, 1.4vw, 1.4rem);
+    list-style: none; margin: auto auto 0; padding: clamp(.6rem, 2.2vh, 1.5rem) 0;
+    width: min(88vw, 100rem, 150vh); aspect-ratio: 2.3;
+  }
+  .menu-grid > :global(li) { min-width: 0; }
+  .empty-tile {
+    display: block; width: 100%; height: 100%;
+    border: 3px solid var(--tile-edge);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, #fff 0%, #fafafa 55%, #efefef 100%);
+    box-shadow: 0 2px 4px rgb(0 0 0 / .12), inset 0 0 0 2px rgb(255 255 255 / .8);
+    opacity: .85;
+    position: relative; overflow: hidden; isolation: isolate;
+  }
+  .tv-static {
+    position: absolute; inset: 0; border-radius: inherit;
+    background: var(--noise, none) 0 0 / 192px 192px, #d9d9d9;
+    opacity: .4;
+    animation:
+      tv-snow .8s steps(1) var(--snow-delay, 0s) infinite,
+      tv-flicker 3.2s steps(1) infinite;
+  }
+  .tv-static::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(rgb(0 0 0 / .05) 0 1px, transparent 1px 3px);
+    box-shadow: inset 0 0 2.5rem rgb(0 0 0 / .14);
+  }
+  .tv-static::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 35%;
+    background: linear-gradient(transparent, rgb(255 255 255 / .35) 50%, transparent);
+    animation: tv-roll 9s linear var(--roll-delay, 0s) infinite;
+  }
+  @keyframes tv-snow {
+    0% { background-position: 0 0, 0 0; }
+    12.5% { background-position: -37px 61px, 0 0; }
+    25% { background-position: 83px -29px, 0 0; }
+    37.5% { background-position: -71px -97px, 0 0; }
+    50% { background-position: 19px 113px, 0 0; }
+    62.5% { background-position: 101px 7px, 0 0; }
+    75% { background-position: -53px 43px, 0 0; }
+    87.5% { background-position: 67px -79px, 0 0; }
+  }
+  @keyframes tv-flicker {
+    0%, 100% { opacity: .4; }
+    41% { opacity: .44; }
+    43% { opacity: .37; }
+    78% { opacity: .43; }
+  }
+  @keyframes tv-roll {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(300%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tv-static, .tv-static::after { animation: none; }
+    .tv-static::after { display: none; }
+  }
+  @media (max-width: 46rem) {
+    .menu-grid {
+      width: 100%; aspect-ratio: auto; margin: 0;
+      grid-template-rows: none; align-items: start;
+      gap: 1.1rem clamp(.6rem, 4vw, 1.4rem); padding: .5rem 0;
+    }
+    .desktop-only { display: none; }
+    .empty-cell .empty-tile { aspect-ratio: 1; height: auto; }
+  }
+</style>

@@ -1,0 +1,159 @@
+---
+import HomeClock from '../components/HomeClock.astro';
+import LegalButton from '../components/LegalButton.astro';
+import SoundToggle from '../components/SoundToggle.astro';
+import '../styles/fonts.css';
+import '../styles/global.css';
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <main><slot /></main>
+    <footer class="home-footer" aria-label="Heure et date">
+      <svg class="footer-wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="footer-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f3f3f4" />
+            <stop offset=".45" stop-color="#dfe0e3" />
+            <stop offset="1" stop-color="#cfd1d6" />
+          </linearGradient>
+        </defs>
+        <path class="wave-fill" d="M0 2H290C350 2 360 36 415 36H585C640 36 650 2 710 2H1000V100H0Z" />
+        <path class="wave-glow" d="M0 2H290C350 2 360 36 415 36H585C640 36 650 2 710 2H1000" />
+        <path class="wave-line" d="M0 2H290C350 2 360 36 415 36H585C640 36 650 2 710 2H1000" />
+      </svg>
+      <div class="footer-controls footer-controls-left">
+        <span class="home-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <rect x="3" y="3" width="11" height="11" rx="3" />
+            <rect x="18" y="3" width="11" height="11" rx="3" />
+            <rect x="3" y="18" width="11" height="11" rx="3" />
+            <rect x="18" y="18" width="11" height="11" rx="3" />
+          </svg>
+        </span>
+        <LegalButton />
+      </div>
+      <HomeClock />
+      <div class="footer-controls footer-controls-right">
+        <SoundToggle />
+        <span class="mail-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 32">
+            <rect x="2" y="2" width="44" height="28" rx="3" fill="none" stroke="#929292" stroke-width="3" />
+            <path d="m4 5 20 15L44 5" fill="none" stroke="#929292" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </div>
+    </footer>
+    <slot name="overlay" />
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="blackout" aria-hidden="true"></div>
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .home-footer {
+    position: relative; isolation: isolate;
+    min-width: 0; min-height: 0; display: grid;
+    grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 0 clamp(1rem, 5vw, 4rem);
+    background: transparent;
+    --dip: 36%;
+    --clock-size: clamp(2rem, min(7vh, 4.3vw), 5.5rem);
+    --date-size: clamp(.85rem, 2.3vh, 1.45rem);
+  }
+  .footer-wave {
+    position: absolute; z-index: -1; inset: 0;
+    width: 100%; height: 100%; overflow: visible;
+    filter: drop-shadow(0 -2px 4px rgb(0 0 0 / .08));
+  }
+  .footer-wave .wave-fill { fill: url(#footer-fill); }
+  .footer-wave .wave-line, .footer-wave .wave-glow { fill: none; vector-effect: non-scaling-stroke; }
+  .footer-wave .wave-line { stroke: var(--wii-blue); stroke-width: 3; }
+  .footer-wave .wave-glow { stroke: #fff; stroke-width: 9; opacity: .9; }
+  .footer-controls { display: flex; align-items: center; gap: clamp(1rem, 4vw, 4rem); }
+  .footer-controls-right { justify-content: flex-end; }
+  .footer-controls > span { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .home-mark, .mail-mark {
+    display: grid; place-items: center; width: clamp(2.75rem, min(15vh, 7.5vw), 9rem);
+    aspect-ratio: 1; border: 3px solid var(--wii-blue); border-radius: 50%;
+    background: linear-gradient(#fafafa, #d9dadd); color: #a4a4a4;
+    box-shadow: 0 0 0 5px rgb(255 255 255 / .52), inset 0 0 0 3px #eee;
+  }
+  .home-mark svg { display: block; width: 44%; height: 44%; fill: none; stroke: #929292; stroke-width: 2.5; }
+  .mail-mark { position: relative; }
+  .footer-button {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .55rem 1.1rem .55rem .8rem;
+    border: 3px solid var(--wii-blue); border-radius: 999px;
+    background: linear-gradient(#fafafa, #d9dadd); color: #4f4f4f;
+    font: 800 clamp(.8rem, 1.7vh, 1rem)/1.15 var(--font-ui); text-align: left;
+    box-shadow: 0 0 0 4px rgb(255 255 255 / .52), inset 0 0 0 2px #eee;
+    cursor: pointer; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .footer-button svg {
+    flex: none; width: 1.4em; height: 1.4em;
+    fill: none; stroke: var(--select); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .footer-button:hover, .footer-button:focus-visible {
+    outline: none; transform: scale(1.04);
+    box-shadow: 0 0 0 3px var(--select), 0 0 1rem rgb(73 195 232 / .45), inset 0 0 0 2px #eee;
+  }
+  .mail-mark svg {
+    display: block; width: 62%; height: 42%;
+  }
+  .footer-controls .home-mark:hover,
+  .footer-controls .mail-mark:hover {
+    border-color: var(--wii-blue);
+    box-shadow: 0 0 0 3px var(--wii-blue), 0 0 1rem rgb(73 195 232 / .45), inset 0 0 0 3px #eee;
+    transform: scale(1.04);
+  }
+  .cursor {
+    position: fixed; left: 0; top: 0; z-index: 4; pointer-events: none;
+    border: 4px solid var(--select); opacity: 0; visibility: hidden;
+    border-radius: calc(var(--radius) + 8px);
+    animation: breathe 1.6s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { box-shadow: 0 0 .25rem var(--glow); }
+    50% { box-shadow: 0 0 1.25rem .2rem var(--glow); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+    .footer-controls > span, .footer-button { transition: none; }
+    .footer-button:hover, .footer-button:focus-visible { transform: none; }
+  }
+  @media (max-width: 46rem) {
+    .home-footer {
+      min-height: 10rem; padding: 0 .75rem .75rem;
+      --clock-size: clamp(2.6rem, 13vw, 4.5rem);
+      margin-top: calc(var(--clock-size) + 1.5rem);
+    }
+    .home-footer .footer-time .clock { bottom: calc(100% + .5rem); }
+    .home-footer .footer-time .date { font-size: .9rem; }
+    .footer-controls { gap: .5rem; }
+    .footer-button {
+      width: 2.75rem; aspect-ratio: 1; padding: 0; justify-content: center; border-radius: 50%;
+    }
+    .footer-button-text {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
+    }
+  }
+  .blackout { position: fixed; inset: 0; z-index: 11; background: #000; opacity: 0; visibility: hidden; }
+</style>
