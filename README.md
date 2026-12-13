@@ -1,43 +1,39 @@
-# Astro Starter Kit: Minimal
+# adlecorre.github.io
+
+Mon portfolio, et la porte d'entrée vers mes autres projets.
+
+**→ [adlecorre.github.io](https://adlecorre.github.io)**
+
+![Accueil du site : une grille de chaînes animées au-dessus d'une horloge](.github/preview.png)
+
+L'accueil s'inspire du menu des chaînes de la Wii : chaque projet est une chaîne, avec sa propre
+vignette animée. Au clic, la vignette s'agrandit jusqu'à remplir l'écran, et « Démarrer » mène au projet.
+
+## Les chaînes
+
+- **GitHub** : mon profil.
+- **[Hershel](https://github.com/adlecorre/hershel)** : les 163 énigmes de *Professeur Layton et l'Étrange Village*, jouables dans le navigateur.
+- **[Test de personnalité](https://github.com/adlecorre/pmd-personality-test)** : le test de *Pokémon Donjon Mystère*, en français et en anglais.
+- **Profil et CV**, **Passions** : en construction.
+
+## Sous le capot
+
+- [Astro](https://astro.build), TypeScript, CSS natif et [GSAP](https://gsap.com), sans framework d'interface.
+- Vignettes dessinées en canvas et en WebGL, mises en pause dès qu'elles quittent l'écran.
+- Utilisable au clavier, à la souris et au doigt ; les animations se coupent si le système le demande.
+- Politique de sécurité du contenu (CSP) stricte et polices auto-hébergées.
+
+## En local
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Le site est publié sur GitHub Pages à chaque push sur `main`.
 
-## 🚀 Project Structure
+## Licence
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Le code est sous [licence MIT](LICENSE). Les éléments de tiers (bruitages, images et noms des jeux,
+polices) restent à leurs ayants droit : voir [CREDITS.md](CREDITS.md).
+Ce site est un projet personnel, non affilié à Nintendo.
